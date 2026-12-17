@@ -170,3 +170,73 @@ input:focus-visible {
 #explanation {
     font-size: 1.0625rem;
 }
+
+
+/* after work */
+.finish {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 24px calc(env(safe-area-inset-bottom) + 32px);
+}
+
+button {
+    width: 100%;
+    height: 60px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--ink);
+    color: white;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#saveMessage {
+    margin-top: 12px;
+}
+
+
+/* records tabels*/
+.link {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--field);
+}
+
+th,
+td {
+    padding: 12px 6px;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+th:first-child,
+td:first-child {
+    padding-left: 14px;
+}
+
+td {
+    border-top: 1px solid var(--page);
+}
+
+.delete {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 8px 0;
+    background: none;
+    color: var(--ink);
+    font-size: 0.875rem;
+    text-decoration: underline;
+} 

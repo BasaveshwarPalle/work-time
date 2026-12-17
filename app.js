@@ -118,3 +118,54 @@ document.addEventListener("visibilitychange", () => {
 /* start app */
 load();
 update();
+
+/* save the day */
+const RECORDS_KEY = "workRecords";
+const outTimeInput = document.getElementById("outTime");
+const saveDayButton = document.getElementById("saveDay");
+const saveMessage = document.getElementById("saveMessage");
+
+/* today as "2026-12-17" */
+function todayText() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function saveDay() {
+    const inTime = inTimeInput.value;
+    const outTime = outTimeInput.value;
+
+    if (inTime === "" || outTime === "") {
+        saveMessage.textContent = "Enter your In and Out times first.";
+        return;
+    }
+
+    let worked = toMinutes(outTime) - toMinutes(inTime);
+    if (worked < 0) worked += MINUTES_IN_DAY;
+
+    if (worked > 16 * 60) {
+        saveMessage.textContent = "That is more than 16 hours. Check AM and PM.";
+        return;
+    }
+
+    const record = {
+        date: todayText(),
+        inTime: inTime,
+        outTime: outTime,
+        worked: worked,
+        required: Number(hoursSelect.value) * 60 + Number(minutesSelect.value),
+    };
+
+    const records = JSON.parse(localStorage.getItem(RECORDS_KEY)) ?? [];
+    const otherDays = records.filter((item) => item.date !== record.date);
+    otherDays.push(record);
+    localStorage.setItem(RECORDS_KEY, JSON.stringify(otherDays));
+
+    outTimeInput.value = "";
+    saveMessage.textContent =
+        `Saved. You worked ${Math.floor(worked / 60)} h ${worked % 60} min today.`;
+}
+
+saveDayButton.addEventListener("click", saveDay);
