@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head> 
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Work Time</title>
+    <meta name="description" content="Enter your work hours and In time to see when you can punch out.">
+    <meta name="theme-color" content="#dfe9ec">
+
+<!-- for apple iphone home screen or mobile scree -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Work Time">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Work Time</h1>
+
+        <!--Question 1-->
+        <fieldset>
+            <legend>What is the work time in your company</legend>
+                <div class="duration">
+                    <label><select id="hours"></select> <span>hours</span></label>
+                    <label><select id="minutes"></select> <span>minutes</span></label>
+                </div>
+        </fieldset>
+
+        <!--question 2-->
+        <div class="question">
+            <label for="inTime">What time did you punch IN?</label>
+            <input type="time" id="inTime">
+        </div>
+    </main>
+
+    <!--answer-->
+    <section class="answer" aria-live="polite">
+        <p id="emptyMessage">Enter your "PUNCH-IN" time to see when you can "PUNCH OUT"!</p>
+        <div id="result" hidden>
+            <p class="answer-label">Punch Out</p>
+            <p class="out-time"><span id="outClock"></span> <span id="outPeriod"></span></p>
+            <p id="nextDay" hidden>Tomorrow</p>
+            <p id="explanation"></p>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
